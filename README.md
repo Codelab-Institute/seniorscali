@@ -126,8 +126,10 @@ dist/          Sitio generado (no se versiona)
 
 ## Pendiente por parte de Seniors
 
-- **Fotografías reales:** el sitio usa imágenes de referencia.
-- **Testimonios y experiencias reales:** los actuales son ejemplos y se muestran como «Ejemplo ilustrativo» (`example: true`).
-- **Validar** las respuestas marcadas `pending: true` en `faq.js` (atención médica y costos).
+- **Fotografías en mayor resolución:** las fotos reales vienen del sitio anterior (repositorio `Codelab-Institute/seniorscali-web`). Las de servicios (420 px) y equipo (366 px) son pequeñas: conviene reemplazarlas por originales de mejor calidad, con el mismo nombre de archivo, en `src/assets/images/seniors/` y `src/assets/images/equipo/`.
+- **Panorámicas del recorrido virtual:** siguen siendo imágenes de referencia (`panorama-*.svg`).
+- **Testimonios y experiencias reales:** los textos actuales son ejemplos y se muestran como «Ejemplo ilustrativo» (`example: true`). Las experiencias ya usan fotos reales.
+- **Bienestar:** los 4 artículos del blog anterior tienen solo un párrafo; se puede ampliar su contenido en el campo `body` de `wellness.json`.
+- **Validar** las respuestas marcadas `pending: true` en `faq.json` (atención médica y costos).
 - **Revisar las políticas legales** (textos de referencia).
 - El chat es una **demostración** basada en las preguntas frecuentes.

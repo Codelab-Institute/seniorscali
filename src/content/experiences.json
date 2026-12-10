@@ -50,7 +50,7 @@
   "items": [
     {
       "example": true,
-      "media": "images/experiencia-1.svg",
+      "media": "images/seniors/desayuno-sorpresa.webp",
       "category": "celebrations",
       "date": "2026-11-08",
       "title": {
@@ -64,7 +64,7 @@
     },
     {
       "example": true,
-      "media": "images/experiencia-2.svg",
+      "media": "images/seniors/actividades-artisticas.webp",
       "category": "art",
       "date": "2026-10-28",
       "title": {
@@ -78,7 +78,7 @@
     },
     {
       "example": true,
-      "media": "images/experiencia-3.svg",
+      "media": "images/seniors/salon-de-juegos.webp",
       "category": "games",
       "date": "2026-10-15",
       "title": {
@@ -92,7 +92,7 @@
     },
     {
       "example": true,
-      "media": "images/experiencia-4.svg",
+      "media": "images/seniors/fisioterapia.webp",
       "category": "physical",
       "date": "2026-10-02",
       "title": {
@@ -106,7 +106,7 @@
     },
     {
       "example": true,
-      "media": "images/experiencia-5.svg",
+      "media": "images/seniors/residente-con-cuidadora.webp",
       "category": "family",
       "date": "2026-09-20",
       "title": {
@@ -120,7 +120,7 @@
     },
     {
       "example": true,
-      "media": "images/experiencia-6.svg",
+      "media": "images/seniors/residente-actividad.webp",
       "category": "workshops",
       "date": "2026-09-06",
       "title": {

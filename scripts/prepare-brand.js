@@ -1,6 +1,8 @@
 /*
  * Prepara los recursos de marca a partir de los archivos originales de la carpeta raíz:
  *  - Logo.png         → logo para fondos oscuros (texto blanco) y versión para fondos claros (texto verde).
+ *  - Logo EN.webp     → lo mismo para la versión en inglés (logo-oscuro-en.png y logo-claro-en.png).
+ *  - Arco EN.png      → arco de la portada en inglés (arco-en.png).
  *  - Favicon 2.png    → favicon circular con fondo transparente en varios tamaños.
  * Uso: npm run brand
  */
@@ -15,10 +17,13 @@ fs.mkdirSync(OUT, { recursive: true });
 const GREEN = [0x52, 0x66, 0x5d];
 const DARK = [0x30, 0x3a, 0x36];
 
-async function logos() {
-  const src = path.join(ROOT, 'Logo.png');
+// Genera el logo para fondos oscuros (original, letras blancas) y para fondos claros (letras en verde).
+// suffix: '' para español, '-en' para inglés.
+async function logos(file, suffix) {
+  const src = path.join(ROOT, file);
+  if (!fs.existsSync(src)) return;
   const base = sharp(src).trim({ threshold: 5 }).resize({ width: 900 });
-  await base.clone().png({ compressionLevel: 9 }).toFile(path.join(OUT, 'logo-oscuro.png'));
+  await base.clone().png({ compressionLevel: 9 }).toFile(path.join(OUT, `logo-oscuro${suffix}.png`));
 
   const { data, info } = await base.clone().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   for (let i = 0; i < data.length; i += 4) {
@@ -36,7 +41,14 @@ async function logos() {
       if (lum < 0.3) data[i + 3] = Math.round(a * 0.35); // suaviza el ruido oscuro del borde
     }
   }
-  await sharp(data, { raw: info }).png({ compressionLevel: 9 }).toFile(path.join(OUT, 'logo-claro.png'));
+  await sharp(data, { raw: info }).png({ compressionLevel: 9 }).toFile(path.join(OUT, `logo-claro${suffix}.png`));
+}
+
+// Arco de la portada en inglés (imagen completa con fondo transparente)
+async function arches() {
+  const src = path.join(ROOT, 'Arco EN.png');
+  if (!fs.existsSync(src)) return;
+  await sharp(src).png({ compressionLevel: 9 }).toFile(path.join(OUT, 'arco-en.png'));
 }
 
 async function favicons() {
@@ -51,7 +63,9 @@ async function favicons() {
 }
 
 (async () => {
-  await logos();
+  await logos('Logo.png', '');
+  await logos('Logo EN.webp', '-en');
+  await arches();
   await favicons();
   console.log('Recursos de marca generados en src/assets/brand');
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -1,5 +1,5 @@
 /*
- * Genera imágenes de referencia (sin texto, válidas para ambos idiomas) en src/assets/images.
+ * Genera las panorámicas de referencia del recorrido virtual en src/assets/images.
  * Se reemplazan por fotografías reales: copia la foto en src/assets/images y cambia el nombre en src/content.
  * Uso: node scripts/make-placeholders.js
  */
@@ -55,20 +55,9 @@ ${houses}${trees}
 </svg>`;
 }
 
-const files = {
-  'hero.svg': photo('sun', 0, 1200, 1400),
-  'nosotros.svg': photo('hand-heart', 3, 1200, 1000),
-  'servicio-estadia.svg': photo('bed', 0),
-  'servicio-pasadia.svg': photo('sun', 1),
-  'servicio-talleres.svg': photo('brush', 2)
-};
-['bed', 'leaf', 'sofa', 'utensils', 'puzzle', 'palette'].forEach((ic, c) => {
-  files[`instalacion-${c}-1.svg`] = photo(ic, c);
-  files[`instalacion-${c}-2.svg`] = photo(ic, c + 3);
-});
-['cake', 'palette', 'puzzle', 'dumbbell', 'users', 'sparkles'].forEach((ic, k) => { files[`experiencia-${k + 1}.svg`] = photo(ic, k + 2); });
+// Las fotografías reales ya están en src/assets/images/seniors y equipo; solo faltan las panorámicas del recorrido virtual.
+const files = {};
 for (let k = 0; k < 5; k++) files[`panorama-${k + 1}.svg`] = panorama(k);
-['leaf', 'hand-heart', 'smile'].forEach((ic, k) => { files[`bienestar-${k + 1}.svg`] = photo(ic, k + 3, 1200, 800); });
 
 for (const [name, svg] of Object.entries(files)) fs.writeFileSync(path.join(OUT, name), svg.replace(/\n/g, ''));
 console.log(`${Object.keys(files).length} imágenes de referencia en src/assets/images`);

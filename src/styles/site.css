@@ -792,3 +792,79 @@ main { padding-top: var(--header-h); }
 }
 .other-concept:not([hidden]) { animation: pop .25s var(--ease-out); }
 .summary-list dd { white-space: pre-line; }
+
+/* =========================================================
+   Contenido audiovisual: equipo, razón de ser, servicios con foto y video
+   ========================================================= */
+.purpose { position: relative; text-align: center; }
+.purpose .rays { margin: 0 auto 14px; width: 84px; }
+.purpose p { font-size: clamp(1.05rem, .35vw + 1rem, 1.2rem); line-height: 1.8; color: var(--text-2); max-width: 46em; margin-left: auto; margin-right: auto; }
+
+.team-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: clamp(16px, 2vw, 24px); }
+.team-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+.team-photo { width: 100%; aspect-ratio: 4 / 5; margin-bottom: 12px; border-radius: 999px 999px var(--r-lg) var(--r-lg); overflow: hidden; background: var(--bg-2); box-shadow: var(--shadow-sm); transition: transform .4s var(--ease-out), box-shadow .4s var(--ease-out); }
+.team-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.team-card:hover .team-photo { transform: translateY(-4px); box-shadow: var(--shadow); }
+.team-card strong { font-family: var(--serif); font-size: 1.12rem; font-weight: 600; }
+.team-card span { color: var(--turq-700); font-size: .9rem; font-weight: 600; }
+
+.comp-group + .comp-group { margin-top: clamp(36px, 4vw, 56px); }
+.comp-group h3 { margin-bottom: 18px; text-align: center; }
+.comp-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: clamp(14px, 1.6vw, 20px); }
+.comp-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
+.comp-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.comp-media { position: relative; aspect-ratio: 4 / 3; background: var(--bg-2); display: grid; place-items: center; overflow: hidden; }
+.comp-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease-out); }
+.comp-card:hover .comp-media img { transform: scale(1.05); }
+.comp-media .comp-icon { width: 64px; height: 64px; border-radius: 18px; background: #fff; }
+.comp-badge { position: absolute; left: 12px; bottom: -16px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #fff; color: var(--turq-700); box-shadow: var(--shadow-sm); }
+.comp-body { padding: 26px 18px 20px; }
+.comp-body h4 { font-family: var(--sans); font-size: 1.02rem; font-weight: 600; margin: 0 0 4px; line-height: 1.35; }
+.comp-body p { margin: 0; color: var(--text-2); font-size: .92rem; line-height: 1.5; }
+
+.video-frame { position: relative; max-width: 1100px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: var(--r-xl); overflow: hidden; background: #111; box-shadow: var(--shadow-lg); }
+.video-frame > img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.72); transition: filter .4s, transform .8s var(--ease-out); }
+.video-frame:hover > img { filter: brightness(.62); transform: scale(1.02); }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-play { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; display: inline-flex; align-items: center; gap: 14px; padding: 14px 26px 14px 16px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .95); color: var(--green-700); font-weight: 700; font-size: 1.02rem; cursor: pointer; box-shadow: var(--shadow-lg); transition: transform .25s var(--ease-out), background .25s; }
+.video-play svg { width: 54px; height: 54px; padding: 14px 12px 14px 16px; border-radius: 50%; background: var(--green); color: #fff; }
+.video-play:hover { transform: scale(1.05); background: #fff; }
+.video-link { position: absolute; right: 16px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, .45); color: #fff; font-size: .82rem; font-weight: 600; text-decoration: none; }
+.video-link:hover { color: #fff; background: rgba(0, 0, 0, .65); }
+.prose-gap { height: clamp(24px, 3vw, 40px); }
+
+@media (max-width: 640px) {
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .comp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .comp-body { padding: 24px 12px 14px; }
+  .comp-body p { font-size: .85rem; }
+  .video-frame { border-radius: var(--r-lg); }
+  .video-play { padding: 10px 18px 10px 10px; font-size: .92rem; }
+  .video-play svg { width: 44px; height: 44px; padding: 11px 9px 11px 13px; }
+}
+@media (max-width: 380px) {
+  .comp-cards { grid-template-columns: 1fr; }
+}
+/* Punto de enfoque de las fotos recortadas (campo imageFocus en los contenidos) */
+.hero-arch img, .media-arch img { object-position: var(--focus, center); }
+/* Logos de las entidades de pago */
+.method-icon.has-logo { width: 44px; height: 44px; padding: 0; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.method-icon.has-logo img { width: 100%; height: 100%; object-fit: contain; }
+.method input:checked + .method-box .method-icon.has-logo { background: #fff; box-shadow: 0 0 0 2px var(--turq-700); }
+
+/* Portada: arco verde con el logotipo (home.json → hero.visual = "logo") */
+.hero-arch.is-logo {
+  display: grid; place-items: center; padding: 0 9%;
+  background:
+    radial-gradient(120% 70% at 50% 108%, rgba(77, 187, 200, .10), transparent 60%),
+    radial-gradient(90% 60% at 50% 30%, rgba(255, 255, 255, .05), transparent 70%),
+    linear-gradient(170deg, #1c463b 0%, #163a30 55%, #12322a 100%);
+}
+.hero-arch.is-logo::before, .hero-arch.is-logo::after { content: ''; position: absolute; border-radius: inherit; pointer-events: none; box-shadow: none; }
+.hero-arch.is-logo::before { inset: 12px; border: 1px solid rgba(201, 171, 102, .55); }
+.hero-arch.is-logo::after { inset: 18px; border: 1px solid rgba(77, 187, 200, .28); }
+.hero-arch.is-logo img { position: relative; z-index: 1; width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .25)); }
+/* Portada en inglés: imagen de arco completa (home.json → hero.archImage) */
+.hero-arch.is-art { background: none; box-shadow: none; overflow: visible; border-radius: 0; }
+.hero-arch.is-art::after { display: none; }
+.hero-arch.is-art img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(38, 49, 44, .28)); }

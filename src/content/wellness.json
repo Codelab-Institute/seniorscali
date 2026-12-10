@@ -37,75 +37,99 @@
   },
   "posts": [
     {
-      "slug": "habitos-envejecimiento-activo",
-      "category": "articulos",
-      "date": "2026-11-15",
-      "example": true,
-      "author": "Equipo Seniors",
-      "image": "images/bienestar-1.svg",
-      "imageAlt": {
-        "es": "Adultos mayores caminando en un jardín",
-        "en": "Older adults walking in a garden"
-      },
-      "title": {
-        "es": "Cinco hábitos para un envejecimiento activo",
-        "en": "Five habits for active aging"
-      },
-      "excerpt": {
-        "es": "Pequeñas rutinas diarias que ayudan a mantener el cuerpo, la mente y las relaciones en movimiento.",
-        "en": "Small daily routines that help keep body, mind and relationships active."
-      },
-      "body": {
-        "es": "<p>Envejecer de forma activa no depende de grandes cambios, sino de hábitos sencillos que se repiten cada día. Estas son algunas recomendaciones generales que pueden marcar la diferencia.</p><h2>1. Moverse todos los días</h2><p>Caminar, estirarse o hacer ejercicios suaves ayuda a conservar la movilidad, el equilibrio y el ánimo. Lo importante es la constancia, no la intensidad.</p><h2>2. Comer de forma balanceada</h2><p>Una alimentación variada, con frutas, verduras, proteínas y suficiente agua, aporta energía y bienestar.</p><h2>3. Cultivar los vínculos</h2><p>Conversar, compartir una comida o participar en actividades grupales fortalece la salud emocional.</p><h2>4. Mantener la mente activa</h2><p>Leer, jugar juegos de mesa, aprender algo nuevo o recordar historias estimula la memoria y la atención.</p><h2>5. Descansar bien</h2><p>Un buen descanso y rutinas tranquilas en la noche ayudan a empezar cada día con mejor disposición.</p><p><strong>Importante:</strong> estas son recomendaciones generales. Ante cualquier cambio de rutina, consulta con el equipo de salud de cada persona.</p>",
-        "en": "<p>Active aging doesn’t depend on big changes, but on simple habits repeated every day. Here are some general recommendations that can make a difference.</p><h2>1. Move every day</h2><p>Walking, stretching or gentle exercise helps maintain mobility, balance and mood. Consistency matters more than intensity.</p><h2>2. Eat a balanced diet</h2><p>Varied meals with fruit, vegetables, protein and enough water provide energy and well-being.</p><h2>3. Nurture relationships</h2><p>Talking, sharing a meal or joining group activities strengthens emotional health.</p><h2>4. Keep the mind active</h2><p>Reading, playing board games, learning something new or sharing memories stimulates memory and attention.</p><h2>5. Rest well</h2><p>Good rest and calm evening routines help start each day in a better mood.</p><p><strong>Important:</strong> these are general recommendations. Before changing any routine, consult each person’s health team.</p>"
-      }
-    },
-    {
-      "slug": "acompanar-la-llegada-a-un-hogar",
-      "category": "consejos",
-      "date": "2026-11-02",
-      "example": true,
-      "author": "Equipo Seniors",
-      "image": "images/bienestar-2.svg",
-      "imageAlt": {
-        "es": "Familia acompañando a una adulta mayor",
-        "en": "Family supporting an older woman"
-      },
-      "title": {
-        "es": "Cómo acompañar a un ser querido en su llegada a un hogar",
-        "en": "How to support a loved one moving into a care home"
-      },
-      "excerpt": {
-        "es": "Ideas para que la transición sea tranquila, cercana y respetuosa para toda la familia.",
-        "en": "Ideas to make the transition calm, warm and respectful for the whole family."
-      },
-      "body": {
-        "es": "<p>La llegada a un hogar es un cambio importante, tanto para quien llega como para su familia. Acompañar este momento con paciencia y cercanía ayuda a que la adaptación sea más tranquila.</p><h2>Conversar con anticipación</h2><p>Hablar sobre el cambio, escuchar las inquietudes y resolver dudas juntos genera confianza.</p><h2>Conocer el lugar antes</h2><p>Visitar las instalaciones y conocer al equipo permite familiarizarse con los espacios y las rutinas.</p><h2>Llevar objetos significativos</h2><p>Fotografías, una manta favorita o pequeños recuerdos hacen que el nuevo espacio se sienta propio.</p><h2>Mantener el contacto</h2><p>Las visitas, las llamadas y la participación en actividades especiales fortalecen el vínculo familiar.</p>",
-        "en": "<p>Moving into a care home is an important change, both for the person and for their family. Supporting this moment with patience and closeness makes adapting easier.</p><h2>Talk about it in advance</h2><p>Discussing the change, listening to concerns and answering questions together builds trust.</p><h2>Visit beforehand</h2><p>Touring the facilities and meeting the team helps people become familiar with the spaces and routines.</p><h2>Bring meaningful items</h2><p>Photos, a favorite blanket or small keepsakes make the new space feel like home.</p><h2>Stay in touch</h2><p>Visits, calls and joining special activities strengthen family bonds.</p>"
-      }
-    },
-    {
-      "slug": "historia-de-ejemplo",
+      "slug": "nuestra-historia",
       "category": "historias",
-      "date": "2026-10-20",
-      "example": true,
-      "author": "Equipo Seniors",
-      "image": "images/bienestar-3.svg",
+      "date": "2023-06-24",
+      "example": false,
+      "author": "Seniors",
+      "image": "images/seniors/residente-actividad.webp",
       "imageAlt": {
-        "es": "Residente sonriendo durante una actividad",
-        "en": "Resident smiling during an activity"
+        "es": "Residente de Seniors realizando una actividad",
+        "en": "A Seniors resident doing an activity"
       },
       "title": {
-        "es": "Historia de ejemplo: un nuevo comienzo",
-        "en": "Sample story: a new beginning"
+        "es": "Nuestra historia",
+        "en": "Our story"
       },
       "excerpt": {
-        "es": "Espacio de ejemplo para compartir historias reales de residentes y familias, con su autorización.",
-        "en": "Sample space to share real stories from residents and families, with their permission."
+        "es": "SENIORS es un hogar familiar. Nació de la necesidad de encontrar un lugar adecuado para mi abuela de 94 años, quien fue la primera huésped en SENIORS.",
+        "en": "SENIORS is a family home. It was born from the need to find the right place for my 94-year-old grandmother, who was the first resident at SENIORS."
       },
       "body": {
-        "es": "<p>Esta es una publicación de ejemplo. Aquí podrás compartir historias reales de residentes, familias y del equipo de Seniors, siempre con la autorización de las personas involucradas.</p><p>Para cambiarla, edita el título, el resumen, la imagen y este texto en el archivo src/content/wellness.json, y elige si se trata de una historia, un artículo o un consejo.</p>",
-        "en": "<p>This is a sample post. Here you can share real stories from residents, families and the Seniors team, always with the permission of the people involved.</p><p>To change it, edit the title, summary, image and this text in src/content/wellness.json, and choose whether it is a story, an article or a tip.</p>"
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "slug": "los-miedos-de-la-familia-de-un-adulto-mayor-que-debe-ser-institucionalizado",
+      "category": "articulos",
+      "date": "2023-06-24",
+      "example": false,
+      "author": "Seniors",
+      "image": "images/seniors/residente-con-cuidadora.webp",
+      "imageAlt": {
+        "es": "Residente de Seniors sonriendo junto a una cuidadora",
+        "en": "A Seniors resident smiling with a caregiver"
+      },
+      "title": {
+        "es": "Los miedos de la familia de un adulto mayor que debe ser institucionalizado",
+        "en": "The fears of families when an older adult moves into a care home"
+      },
+      "excerpt": {
+        "es": "El mayor miedo de la familia que ingresa a un adulto mayor a un hogar geriátrico es estar fallando en la labor de cuidar a ese adulto. Sin embargo, dejamos de lado aspectos de la atención que no son posibles de brindar en casa.",
+        "en": "The biggest fear of a family that moves an older adult into a care home is failing in the task of caring for them. However, we often overlook aspects of care that are not possible to provide at home."
+      },
+      "body": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "slug": "la-fisioterapia-y-el-ejercicio-fisico-en-el-adulto-mayor",
+      "category": "articulos",
+      "date": "2023-06-24",
+      "example": false,
+      "author": "Seniors",
+      "image": "images/seniors/actividad-grupal.webp",
+      "imageAlt": {
+        "es": "Residentes haciendo ejercicio en grupo",
+        "en": "Residents exercising together"
+      },
+      "title": {
+        "es": "La fisioterapia y el ejercicio físico en el adulto mayor",
+        "en": "Physical therapy and exercise for older adults"
+      },
+      "excerpt": {
+        "es": "El ejercicio físico garantiza no solo el bienestar físico del adulto mayor, sino que fomenta la sensación de felicidad y satisfacción.",
+        "en": "Physical exercise not only ensures the physical well-being of older adults, it also fosters a sense of happiness and satisfaction."
+      },
+      "body": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "slug": "que-podemos-esperar-de-un-hogar-geriatrico",
+      "category": "articulos",
+      "date": "2023-06-24",
+      "example": false,
+      "author": "Seniors",
+      "image": "images/seniors/jardin.webp",
+      "imageAlt": {
+        "es": "Jardín de Seniors",
+        "en": "The Seniors garden"
+      },
+      "title": {
+        "es": "¿Qué podemos esperar de un hogar geriátrico?",
+        "en": "What can we expect from a care home?"
+      },
+      "excerpt": {
+        "es": "En un hogar geriátrico el adulto mayor podrá tener la atención integral que necesita: desde los servicios básicos de lavandería y aseo del cuarto, hasta los servicios especializados de enfermería y terapia física.",
+        "en": "In a care home, older adults can receive the comprehensive care they need: from basic laundry and room cleaning to specialized nursing and physical therapy."
+      },
+      "body": {
+        "es": "",
+        "en": ""
       }
     }
   ]

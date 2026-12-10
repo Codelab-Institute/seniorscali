@@ -114,6 +114,49 @@ function pageHero(c, data, extra) {
 </section>`;
 }
 
+/*
+ * Imagen de la portada según home.json → hero:
+ *   visual "logo": arco con el logotipo. Si el idioma tiene archImage (p. ej. inglés), se usa esa imagen de arco completa;
+ *                  si no, el arco se dibuja con CSS y se coloca el logo del idioma (hero.logo).
+ *   visual "photo": fotografía (hero.image) recortada en forma de arco.
+ */
+function heroMedia(c) {
+  const H = C.home.hero;
+  const alt = c.t(C.settings.brand.logoAlt) || C.settings.name;
+  if (H.visual === 'logo') {
+    const arch = H.archImage ? c.t(H.archImage) : '';
+    if (arch) {
+      const sizes = '(max-width: 900px) 90vw, 45vw';
+      return { src: arch, sizes, html: `<figure class="hero-arch is-art">${c.img(arch, alt, { eager: true, sizes })}</figure>` };
+    }
+    const logo = H.logo ? c.t(H.logo) : '';
+    if (logo) {
+      const sizes = '(max-width: 900px) 70vw, 400px';
+      return { src: logo, sizes, html: `<figure class="hero-arch is-logo">${c.img(logo, alt, { eager: true, sizes })}</figure>` };
+    }
+  }
+  const sizes = '(max-width: 900px) 90vw, 45vw';
+  return { src: H.image, sizes, html: `<figure class="hero-arch"${H.imageFocus ? ` style="--focus:${esc(H.imageFocus)}"` : ''}>${c.img(H.image, c.t(H.imageAlt), { eager: true, sizes })}</figure>` };
+}
+
+/*
+ * Video de YouTube «ligero»: se muestra una imagen propia y el reproductor (youtube-nocookie)
+ * solo se carga al pulsar «Reproducir». Así la página no descarga YouTube si nadie ve el video.
+ */
+function videoSection(c, V) {
+  const id = encodeURIComponent(V.youtubeId);
+  return `<section class="section video-section" aria-labelledby="video-title">
+  <div class="container">
+    ${sectionHead(c, { id: 'video-title', eyebrow: V.eyebrow, title: V.title, intro: V.text, center: true })}
+    <div class="video-frame reveal" data-video="${id}" data-title="${esc(plain(c.t(V.title)))}">
+      ${c.img(V.poster, c.t(V.posterAlt), { sizes: '(max-width: 1100px) 100vw, 1100px' })}
+      <button type="button" class="video-play" aria-label="${esc(c.t(V.play))}">${ic('play', 34)}<span>${esc(c.t(V.play))}</span></button>
+      <a class="video-link" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">YouTube ${ic('arrow-right', 14)}</a>
+    </div>
+  </div>
+</section>`;
+}
+
 // ---------------- Bienestar ----------------
 const postPaths = (post) => ({ es: C.ui.pages.wellness.es + post.slug + '/', en: C.ui.pages.wellness.en + post.slug + '/' });
 const sortedPosts = () => C.wellness.posts.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
@@ -150,7 +193,7 @@ function postPage(c, p) {
   <header class="post-hero">
     <div class="container narrow">
       <nav class="breadcrumb" aria-label="${esc(c.ui('breadcrumb'))}"><a href="${esc(c.url('home'))}">${esc(c.ui('home'))}</a>${ic('chevron-right', 14)}<a href="${esc(c.url('wellness'))}">${esc(c.t(C.ui.pages.wellness.menu))}</a>${ic('chevron-right', 14)}<span aria-current="page">${esc(title)}</span></nav>
-      <p class="meta"><span class="tag">${esc(c.t(W.categories[p.category]) || '')}</span>${p.date ? `<time datetime="${esc(p.date)}">${esc(fmtDate(p.date, c.lang))}</time>` : ''}<span>${readingTime(body)} ${esc(c.ui('minRead'))}</span></p>
+      <p class="meta"><span class="tag">${esc(c.t(W.categories[p.category]) || '')}</span>${p.date ? `<time datetime="${esc(p.date)}">${esc(fmtDate(p.date, c.lang))}</time>` : ''}<span>${readingTime(stripTags(body) ? body : c.t(p.excerpt))} ${esc(c.ui('minRead'))}</span></p>
       <h1>${esc(title)}</h1>
       ${p.excerpt ? `<p class="lead">${esc(c.t(p.excerpt))}</p>` : ''}
       ${p.author ? `<p class="post-author"><span class="avatar avatar-initials" aria-hidden="true">${esc(p.author.trim().charAt(0))}</span>${esc(c.ui('by'))} ${esc(p.author)}</p>` : ''}
@@ -160,7 +203,7 @@ function postPage(c, p) {
     <figure class="post-cover">${c.img(p.image, c.t(p.imageAlt) || '', { eager: true, sizes: '(max-width: 1100px) 100vw, 1100px' })}${p.example ? `<span class="tag tag-example">${esc(c.ui('example'))}</span>` : ''}</figure>
   </div>
   <div class="container narrow">
-    <div class="prose rich">${c.html(p.body)}</div>
+    ${stripTags(body) ? `<div class="prose rich">${c.html(p.body)}</div>` : '<div class="prose-gap"></div>'}
     <p class="post-back"><a class="link-arrow back" href="${esc(c.url('wellness'))}">${ic('arrow-right', 18)}${esc(c.ui('backToWellness'))}</a></p>
   </div>
 </article>
@@ -299,7 +342,7 @@ function header(c) {
   return `<header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="${esc(c.url('home'))}" aria-label="${esc(C.settings.shortName)} — ${esc(c.ui('goHome'))}">
-      ${c.img(C.settings.brand.logoLight, C.settings.name, { eager: true, cls: 'brand-logo', sizes: '200px' })}
+      ${c.img(c.t(C.settings.brand.logoLight), c.t(C.settings.brand.logoAlt) || C.settings.name, { eager: true, cls: 'brand-logo', sizes: '200px' })}
     </a>
     <nav class="main-nav" id="main-nav" aria-label="${esc(c.ui('mainNav'))}">
       <ul>
@@ -326,7 +369,7 @@ function footer(c) {
   return `<footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a href="${esc(c.url('home'))}" aria-label="${esc(c.ui('goHome'))}">${c.img(S.brand.logoDark, S.name, { sizes: '240px' })}</a>
+      <a href="${esc(c.url('home'))}" aria-label="${esc(c.ui('goHome'))}">${c.img(c.t(S.brand.logoDark), c.t(S.brand.logoAlt) || S.name, { sizes: '240px' })}</a>
       <p>${esc(c.t(C.home.about.intro))}</p>
       <a class="btn btn-whatsapp" href="${esc(waUrl(c.t(S.whatsappMessage)))}" target="_blank" rel="noopener noreferrer">${ic('whatsapp', 18)}<span>WhatsApp</span></a>
     </div>
@@ -452,7 +495,7 @@ const PAGES = {
     </div>
     <div class="hero-visual">
       ${RAYS}
-      <figure class="hero-arch">${c.img(H.image, c.t(H.imageAlt), { eager: true, sizes: '(max-width: 900px) 90vw, 45vw' })}</figure>
+      ${heroMedia(c).html}
       <div class="float-card fc-top"><span class="fc-icon">${ic('heart', 20)}</span><strong>${esc(c.t(H.badge))}</strong></div>
       <a class="float-card fc-bottom" href="${esc(c.url('contact', 'agendar'))}"><span class="fc-icon">${ic('calendar', 20)}</span><span><strong>${esc(c.t(H.visitNote.title))}</strong><small>${esc(c.t(H.visitNote.text))}</small></span></a>
     </div>
@@ -475,6 +518,8 @@ const PAGES = {
     <div class="benefit-grid compact">${C.home.about.benefits.slice(0, 4).map((b, i) => benefitCard(c, b, i)).join('')}</div>
   </div>
 </section>
+
+${C.home.video && C.home.video.youtubeId ? videoSection(c, C.home.video) : ''}
 
 <section class="section section-tint" aria-labelledby="services-title">
   <div class="container">
@@ -521,7 +566,7 @@ ${ctaBand(c)}`
       main: `${pageHero(c, A)}
 <section class="section">
   <div class="container split split-media">
-    <figure class="media-arch reveal">${c.img('images/nosotros.svg', '', { sizes: '(max-width: 900px) 100vw, 45vw' })}</figure>
+    <figure class="media-arch reveal"${A.imageFocus ? ` style="--focus:${esc(A.imageFocus)}"` : ""}>${c.img(A.image, c.t(A.imageAlt), { sizes: '(max-width: 900px) 100vw, 45vw' })}</figure>
     <div class="split-copy reveal">
       <h2>${rich(c.t(A.story.title))}</h2>
       ${c.t(A.story.paragraphs).map((p) => `<p>${esc(p)}</p>`).join('')}
@@ -529,12 +574,30 @@ ${ctaBand(c)}`
     </div>
   </div>
 </section>
-<section class="section section-tint" aria-labelledby="benefits-title">
+${A.purpose ? `<section class="section section-tint" aria-labelledby="purpose-title">
+  <div class="container narrow purpose reveal">
+    ${RAYS}
+    <h2 id="purpose-title">${rich(c.t(A.purpose.title))}</h2>
+    ${c.t(A.purpose.paragraphs).map((p) => `<p>${esc(p)}</p>`).join('')}
+  </div>
+</section>` : ''}
+<section class="section${A.purpose ? '' : ' section-tint'}" aria-labelledby="benefits-title">
   <div class="container">
     ${sectionHead(c, { id: 'benefits-title', title: A.benefitsTitle, center: true })}
     <div class="benefit-grid">${A.benefits.map((b, i) => benefitCard(c, b, i)).join('')}</div>
   </div>
 </section>
+${A.team && A.team.members.length ? `<section class="section section-tint" aria-labelledby="team-title">
+  <div class="container">
+    ${sectionHead(c, { id: 'team-title', eyebrow: A.team.eyebrow, title: A.team.title, intro: A.team.intro, center: true })}
+    <ul class="team-grid">
+      ${A.team.members.map((m, i) => `<li class="team-card reveal" style="--d:${(i % 4) * 60}ms">
+        <div class="team-photo">${m.photo ? c.img(m.photo, m.name, { sizes: '(max-width: 640px) 50vw, 240px' }) : `<span class="avatar avatar-initials">${esc(m.name.charAt(0))}</span>`}</div>
+        <strong>${esc(m.name)}</strong><span>${esc(c.t(m.role))}</span>
+      </li>`).join('')}
+    </ul>
+  </div>
+</section>` : ''}
 ${ctaBand(c)}`
     };
   },
@@ -543,7 +606,11 @@ ${ctaBand(c)}`
     const S = C.services;
     const incl = S.complementary.filter((x) => x.included);
     const extra = S.complementary.filter((x) => !x.included);
-    const compList = (list) => `<ul class="comp-list">${list.map((x) => `<li><span class="comp-icon">${ic(x.icon, 20)}</span><div><h4>${esc(c.t(x.title))}</h4><p>${esc(c.t(x.text))}</p></div></li>`).join('')}</ul>`;
+    // Cada servicio muestra su fotografía; si no tiene, su icono
+    const compList = (list) => `<ul class="comp-cards">${list.map((x, i) => `<li class="comp-card reveal" style="--d:${(i % 4) * 50}ms">
+      <div class="comp-media">${x.image ? c.img(x.image, c.t(x.title), { sizes: '(max-width: 640px) 50vw, 220px' }) : `<span class="comp-icon">${ic(x.icon, 28)}</span>`}<span class="comp-badge" aria-hidden="true">${ic(x.icon, 16)}</span></div>
+      <div class="comp-body"><h4>${esc(c.t(x.title))}</h4><p>${esc(c.t(x.text))}</p></div>
+    </li>`).join('')}</ul>`;
     return {
       seo: S.seo,
       main: `${pageHero(c, S)}
@@ -563,10 +630,8 @@ ${ctaBand(c)}`
 <section class="section section-tint" aria-labelledby="comp-title">
   <div class="container">
     ${sectionHead(c, { id: 'comp-title', title: S.complementaryTitle, intro: S.complementaryIntro, center: true })}
-    <div class="comp-columns">
-      <div class="comp-panel reveal"><h3><span class="tag tag-incl">${esc(c.ui('included'))}</span></h3>${compList(incl)}</div>
-      <div class="comp-panel reveal"><h3><span class="tag tag-extra">${esc(c.ui('additional'))}</span></h3>${compList(extra)}</div>
-    </div>
+    <div class="comp-group"><h3><span class="tag tag-incl">${esc(c.ui('included'))}</span></h3>${compList(incl)}</div>
+    <div class="comp-group"><h3><span class="tag tag-extra">${esc(c.ui('additional'))}</span></h3>${compList(extra)}</div>
   </div>
 </section>
 ${ctaBand(c)}`
@@ -760,7 +825,7 @@ ${ctaBand(c)}`
         <fieldset class="field span-2 methods" id="pf-method-group" aria-describedby="pf-method-err">
           <legend>${esc(c.ui('pMethod'))}${req}</legend>
           <div class="method-grid">
-            ${P.methods.map((m) => `<label class="method"><input type="radio" name="method" value="${esc(m.id)}" data-label="${esc(c.t(m.label))}"><span class="method-box"><span class="method-icon">${ic(m.icon, 22)}</span><span>${esc(c.t(m.label))}</span></span></label>`).join('')}
+            ${P.methods.map((m) => `<label class="method"><input type="radio" name="method" value="${esc(m.id)}" data-label="${esc(c.t(m.label))}"><span class="method-box">${m.logo ? `<span class="method-icon has-logo">${c.img(m.logo, '', { sizes: '44px' })}</span>` : `<span class="method-icon">${ic(m.icon, 22)}</span>`}<span>${esc(c.t(m.label))}</span></span></label>`).join('')}
           </div>
           <p class="field-error" id="pf-method-err" aria-live="polite"></p>
         </fieldset>
@@ -833,7 +898,10 @@ function documentHtml(c, page, assets, opts) {
     telephone: S.phones[0], email: S.email, image: shareImg, sameAs: S.social.map((s) => s.url),
     address: { '@type': 'PostalAddress', streetAddress: 'Carrera 115A # 16-115', addressLocality: 'Cali', addressRegion: 'Valle del Cauca', addressCountry: 'CO' }
   }).replace(/</g, '\\u003c')}</script>` : '';
-  const heroPreload = isHome ? `<link rel="preload" as="image" href="${esc(c.imgUrl(C.home.hero.image))}"${assets.image(C.home.hero.image).srcset ? ` imagesrcset="${esc(assets.image(C.home.hero.image).srcset.split(', ').map((s) => BASE + s).join(', '))}" imagesizes="(max-width: 900px) 90vw, 45vw"` : ''}>` : '';
+  const hm = isHome ? heroMedia(c) : null;
+  const heroImg = hm ? hm.src : C.home.hero.image;
+  const heroSizes = hm ? hm.sizes : '';
+  const heroPreload = isHome ? `<link rel="preload" as="image" href="${esc(c.imgUrl(heroImg))}"${assets.image(heroImg).srcset ? ` imagesrcset="${esc(assets.image(heroImg).srcset.split(', ').map((s) => BASE + s).join(', '))}" imagesizes="${heroSizes}"` : ''}>` : '';
   return `<!doctype html>
 <html lang="${C.ui.languages[c.lang].htmlLang}">
 <head>

@@ -24,10 +24,10 @@
   "main": [
     {
       "id": "estadia",
-      "image": "images/servicio-estadia.svg",
+      "image": "images/seniors/habitacion.webp",
       "imageAlt": {
-        "es": "Habitación de estadía en Seniors",
-        "en": "Residential room at Seniors"
+        "es": "Habitación amoblada en Seniors",
+        "en": "Furnished room at Seniors"
       },
       "title": {
         "es": "Estadía",
@@ -54,10 +54,10 @@
     },
     {
       "id": "pasadia",
-      "image": "images/servicio-pasadia.svg",
+      "image": "images/seniors/actividad-grupal.webp",
       "imageAlt": {
-        "es": "Actividades del servicio de pasadía",
-        "en": "Day program activities"
+        "es": "Actividad grupal del servicio de pasadía",
+        "en": "Group activity in the day program"
       },
       "title": {
         "es": "Pasadía",
@@ -82,10 +82,10 @@
     },
     {
       "id": "talleres",
-      "image": "images/servicio-talleres.svg",
+      "image": "images/seniors/actividades-artisticas.webp",
       "imageAlt": {
-        "es": "Taller artístico con adultos mayores",
-        "en": "Art workshop with older adults"
+        "es": "Materiales del taller de arte",
+        "en": "Art workshop supplies"
       },
       "title": {
         "es": "Talleres especiales",
@@ -119,8 +119,10 @@
   },
   "complementary": [
     {
+      "image": "images/seniors/enfermeria.webp",
       "icon": "stethoscope",
       "included": true,
+      "validated": true,
       "title": {
         "es": "Enfermería",
         "en": "Nursing"
@@ -131,8 +133,10 @@
       }
     },
     {
+      "image": "images/seniors/fisioterapia.webp",
       "icon": "activity",
       "included": true,
+      "validated": true,
       "title": {
         "es": "Fisioterapia y terapia ocupacional",
         "en": "Physical & occupational therapy"
@@ -143,8 +147,10 @@
       }
     },
     {
+      "image": "images/seniors/habitacion.webp",
       "icon": "bed",
       "included": true,
+      "validated": true,
       "title": {
         "es": "Habitaciones amobladas",
         "en": "Furnished rooms"
@@ -155,11 +161,13 @@
       }
     },
     {
+      "image": "images/seniors/restaurante.webp",
       "icon": "utensils",
       "included": true,
+      "validated": true,
       "title": {
-        "es": "Alimentación",
-        "en": "Meals"
+        "es": "Restaurante",
+        "en": "Dining"
       },
       "text": {
         "es": "Dieta balanceada avalada por nutricionista.",
@@ -167,8 +175,10 @@
       }
     },
     {
+      "image": "images/seniors/lavanderia.webp",
       "icon": "shirt",
       "included": true,
+      "validated": true,
       "title": {
         "es": "Lavandería",
         "en": "Laundry"
@@ -179,20 +189,24 @@
       }
     },
     {
+      "image": "images/seniors/salon-de-juegos.webp",
       "icon": "puzzle",
       "included": true,
+      "validated": true,
       "title": {
-        "es": "Entretenimiento",
-        "en": "Entertainment"
+        "es": "Salón de juegos",
+        "en": "Games room"
       },
       "text": {
-        "es": "Salón de juegos y programación recreativa.",
-        "en": "Games room and recreational program."
+        "es": "Juegos de mesa y dinámicas grupales.",
+        "en": "Board games and group activities."
       }
     },
     {
+      "image": "images/seniors/actividades-artisticas.webp",
       "icon": "palette",
       "included": true,
+      "validated": true,
       "title": {
         "es": "Actividades artísticas",
         "en": "Art activities"
@@ -203,8 +217,24 @@
       }
     },
     {
+      "image": "images/seniors/espacios-comunes.webp",
+      "icon": "sofa",
+      "included": true,
+      "validated": true,
+      "title": {
+        "es": "Espacios comunes",
+        "en": "Common areas"
+      },
+      "text": {
+        "es": "Corredores y salas amplias, llenas de luz y aire.",
+        "en": "Spacious, bright and airy corridors and lounges."
+      }
+    },
+    {
+      "image": "images/seniors/banos-adaptados.webp",
       "icon": "bath",
       "included": true,
+      "validated": true,
       "title": {
         "es": "Baños adaptados",
         "en": "Accessible bathrooms"
@@ -215,20 +245,52 @@
       }
     },
     {
-      "icon": "car",
+      "image": "images/seniors/acompanamiento-citas.webp",
+      "icon": "calendar",
       "included": false,
+      "validated": true,
       "title": {
-        "es": "Traslados y citas",
-        "en": "Transport & appointments"
+        "es": "Acompañamiento a citas",
+        "en": "Appointment companionship"
       },
       "text": {
-        "es": "Chofer y acompañamiento a citas médicas.",
-        "en": "Driver and companionship to medical appointments."
+        "es": "Acompañamiento a citas médicas y diligencias.",
+        "en": "Companionship to medical appointments and errands."
       }
     },
     {
+      "image": "images/seniors/traslados.webp",
+      "icon": "car",
+      "included": false,
+      "validated": true,
+      "title": {
+        "es": "Traslados y chofer",
+        "en": "Transport & driver"
+      },
+      "text": {
+        "es": "Transporte con chofer cuando se necesite.",
+        "en": "Transport with a driver when needed."
+      }
+    },
+    {
+      "image": "images/seniors/mensajeria.webp",
+      "icon": "send",
+      "included": false,
+      "validated": true,
+      "title": {
+        "es": "Mensajería y domiciliarios",
+        "en": "Errands & deliveries"
+      },
+      "text": {
+        "es": "Envíos y domicilios para residentes y familias.",
+        "en": "Deliveries for residents and families."
+      }
+    },
+    {
+      "image": "images/seniors/peluqueria.webp",
       "icon": "scissors",
       "included": false,
+      "validated": true,
       "title": {
         "es": "Peluquería",
         "en": "Hairdressing"
@@ -239,8 +301,10 @@
       }
     },
     {
+      "image": "images/seniors/serenatas.webp",
       "icon": "music",
       "included": false,
+      "validated": true,
       "title": {
         "es": "Serenatas",
         "en": "Serenades"
@@ -251,15 +315,31 @@
       }
     },
     {
+      "image": "images/seniors/desayuno-sorpresa.webp",
       "icon": "gift",
       "included": false,
+      "validated": true,
       "title": {
-        "es": "Detalles sorpresa",
-        "en": "Surprise gifts"
+        "es": "Desayunos sorpresa",
+        "en": "Surprise breakfasts"
       },
       "text": {
-        "es": "Desayunos sorpresa y floristería.",
-        "en": "Surprise breakfasts and flowers."
+        "es": "Detalles para sorprender a tus seres queridos.",
+        "en": "Treats to surprise your loved ones."
+      }
+    },
+    {
+      "image": "images/seniors/floristeria.webp",
+      "icon": "flower",
+      "included": false,
+      "validated": true,
+      "title": {
+        "es": "Floristería",
+        "en": "Flowers"
+      },
+      "text": {
+        "es": "Arreglos florales para ocasiones especiales.",
+        "en": "Flower arrangements for special occasions."
       }
     }
   ]

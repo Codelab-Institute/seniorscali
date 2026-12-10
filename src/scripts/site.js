@@ -197,6 +197,24 @@
     });
   });
 
+  // ---------- Video de YouTube (se carga solo al pulsar «Reproducir») ----------
+  $$('[data-video]').forEach(function (box) {
+    var btn = $('.video-play', box);
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.video + '?autoplay=1&rel=0&modestbranding=1';
+      f.title = box.dataset.title || 'Video';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.setAttribute('allowfullscreen', '');
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.innerHTML = '';
+      box.appendChild(f);
+      box.classList.add('is-playing');
+      f.focus();
+    });
+  });
+
   // ---------- Ventanas (agendar visita y pagos) ----------
   var openModal = null;
   function showModal(id) {

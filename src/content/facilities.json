@@ -49,55 +49,39 @@
   },
   "photos": [
     {
-      "image": "images/instalacion-0-1.svg",
-      "category": "rooms",
+      "image": "images/seniors/actividad-grupal.webp",
+      "category": "activities",
       "title": {
-        "es": "Habitación individual",
-        "en": "Private room"
+        "es": "Salón de actividades",
+        "en": "Activity hall"
       }
     },
     {
-      "image": "images/instalacion-0-2.svg",
-      "category": "rooms",
-      "title": {
-        "es": "Habitación compartida",
-        "en": "Shared room"
-      }
-    },
-    {
-      "image": "images/instalacion-1-1.svg",
+      "image": "images/seniors/jardin.webp",
       "category": "gardens",
       "title": {
-        "es": "Jardín principal",
-        "en": "Main garden"
+        "es": "Jardín",
+        "en": "Garden"
       }
     },
     {
-      "image": "images/instalacion-1-2.svg",
-      "category": "gardens",
+      "image": "images/seniors/habitacion.webp",
+      "category": "rooms",
       "title": {
-        "es": "Senderos",
-        "en": "Garden paths"
+        "es": "Habitación amoblada",
+        "en": "Furnished room"
       }
     },
     {
-      "image": "images/instalacion-2-1.svg",
+      "image": "images/seniors/espacios-comunes.webp",
       "category": "common",
       "title": {
-        "es": "Sala de estar",
-        "en": "Living room"
+        "es": "Corredor y zonas comunes",
+        "en": "Corridor and common areas"
       }
     },
     {
-      "image": "images/instalacion-2-2.svg",
-      "category": "common",
-      "title": {
-        "es": "Terraza",
-        "en": "Terrace"
-      }
-    },
-    {
-      "image": "images/instalacion-3-1.svg",
+      "image": "images/seniors/restaurante.webp",
       "category": "dining",
       "title": {
         "es": "Comedor",
@@ -105,15 +89,7 @@
       }
     },
     {
-      "image": "images/instalacion-3-2.svg",
-      "category": "dining",
-      "title": {
-        "es": "Cocina",
-        "en": "Kitchen"
-      }
-    },
-    {
-      "image": "images/instalacion-4-1.svg",
+      "image": "images/seniors/salon-de-juegos.webp",
       "category": "fun",
       "title": {
         "es": "Salón de juegos",
@@ -121,27 +97,27 @@
       }
     },
     {
-      "image": "images/instalacion-4-2.svg",
-      "category": "fun",
+      "image": "images/seniors/fisioterapia.webp",
+      "category": "activities",
       "title": {
-        "es": "Sala de música",
-        "en": "Music room"
+        "es": "Ejercicio y terapia",
+        "en": "Exercise and therapy"
       }
     },
     {
-      "image": "images/instalacion-5-1.svg",
+      "image": "images/seniors/actividades-artisticas.webp",
       "category": "activities",
       "title": {
         "es": "Taller de arte",
-        "en": "Art studio"
+        "en": "Art workshop"
       }
     },
     {
-      "image": "images/instalacion-5-2.svg",
+      "image": "images/seniors/residente-actividad.webp",
       "category": "activities",
       "title": {
-        "es": "Zona de ejercicio",
-        "en": "Exercise area"
+        "es": "Actividades manuales",
+        "en": "Craft activities"
       }
     }
   ],

@@ -16,7 +16,7 @@ const CACHE = path.join(ROOT, '.cache', 'img');
 
 const RASTER = /\.(jpe?g|png|webp|avif|tiff?)$/i;
 // Anchos generados para cada fotografía (se omiten los mayores que el original)
-const WIDTHS = { images: [480, 800, 1200, 1800], brand: [200, 400] };
+const WIDTHS = { images: [480, 800, 1200, 1800], brand: [200, 400, 800] };
 
 const hash = (buf) => crypto.createHash('sha1').update(buf).digest('hex').slice(0, 10);
 

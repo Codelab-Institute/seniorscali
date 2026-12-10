@@ -42,14 +42,24 @@
     "endpoint": ""
   },
   "brand": {
-    "logoLight": "brand/logo-claro.png",
-    "logoDark": "brand/logo-oscuro.png",
+    "logoLight": {
+      "es": "brand/logo-claro.png",
+      "en": "brand/logo-claro-en.png"
+    },
+    "logoDark": {
+      "es": "brand/logo-oscuro.png",
+      "en": "brand/logo-oscuro-en.png"
+    },
+    "logoAlt": {
+      "es": "Seniors Hogar y Entretenimiento Gold",
+      "en": "Seniors Home and Entertainment Gold"
+    },
     "isotype": "brand/isotipo.png",
     "favicon": "brand/favicon-192.png",
     "favicon32": "brand/favicon-32.png",
     "appleIcon": "brand/favicon-180.png"
   },
-  "shareImage": "images/hero.svg",
+  "shareImage": "images/seniors/residente-con-cuidadora.webp",
   "payments": {
     "provider": "wompi",
     "enabled": false,

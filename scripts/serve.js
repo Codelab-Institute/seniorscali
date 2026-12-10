@@ -45,7 +45,12 @@ const server = http.createServer((req, res) => {
   }
   const ext = path.extname(file);
   const headers = { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': WATCH ? 'no-cache' : (/\/(assets|img)\//.test(urlPath) ? 'public, max-age=31536000, immutable' : 'no-cache') };
-  let body = fs.readFileSync(file);
+  let body;
+  try { body = fs.readFileSync(file); } catch (e) {
+    // dist/ se está reconstruyendo en este momento: responder sin detener el servidor
+    res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': '1' });
+    return res.end('Reconstruyendo el sitio… recarga en un momento.');
+  }
   if (WATCH && ext === '.html') body = Buffer.from(body.toString().replace('</body>', RELOAD + '</body>'));
   res.writeHead(status, headers);
   res.end(body);

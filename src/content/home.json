@@ -30,11 +30,20 @@
       "es": "Agenda una visita",
       "en": "Book a visit"
     },
-    "image": "images/hero.svg",
-    "imageAlt": {
-      "es": "Residentes de Seniors compartiendo en las zonas verdes",
-      "en": "Seniors residents spending time in the gardens"
+    "visual": "logo",
+    "logo": {
+      "es": "brand/logo-oscuro.png",
+      "en": "brand/logo-oscuro-en.png"
     },
+    "archImage": {
+      "en": "brand/arco-en.png"
+    },
+    "image": "images/seniors/residente-con-cuidadora.webp",
+    "imageAlt": {
+      "es": "Residente de Seniors sonriendo junto a una cuidadora",
+      "en": "A Seniors resident smiling with a caregiver"
+    },
+    "imageFocus": "78% 30%",
     "badge": {
       "es": "Cuidado con amor",
       "en": "Cared for with love"
@@ -165,6 +174,30 @@
       }
     }
   },
+  "video": {
+    "eyebrow": {
+      "es": "Video",
+      "en": "Video"
+    },
+    "title": {
+      "es": "Conoce *Seniors* en video",
+      "en": "Get to know *Seniors* on video"
+    },
+    "text": {
+      "es": "Video institucional de Seniors Hogar y Entretenimiento Gold.",
+      "en": "Official video of Seniors Hogar y Entretenimiento Gold."
+    },
+    "youtubeId": "IaLCqU-bdl0",
+    "poster": "images/seniors/actividad-grupal.webp",
+    "posterAlt": {
+      "es": "Residentes de Seniors durante una actividad grupal",
+      "en": "Seniors residents during a group activity"
+    },
+    "play": {
+      "es": "Reproducir video",
+      "en": "Play video"
+    }
+  },
   "cta": {
     "title": {
       "es": "¿Quieres *conocernos*?",
@@ -215,6 +248,22 @@
         "en": [
           "With a renewed concept born from a family inspiration, Seniors offers families in Cali a high-quality space with specialized staff and facilities.",
           "We make a difference by offering a warm environment, comfortable rooms and personalized day-to-day care for the 16 residents we can host, along with an innovative and varied program for those who join our day service."
+        ]
+      }
+    },
+    "purpose": {
+      "title": {
+        "es": "Nuestra *razón de ser*",
+        "en": "Our *reason for being*"
+      },
+      "paragraphs": {
+        "es": [
+          "Imelda, una hermosa señora de 97 años que llena cada día la casa con su sonrisa y cariño, se volvió la musa de este proyecto. Al sufrir una fractura de cadera, Seniors se creó para que ella pudiera recibir los mejores cuidados de manera digna y eficiente.",
+          "Desde la apertura de Seniors se han sumado más de 30 personas a este emprendimiento, llenándonos de sus alegrías, sus vivencias, memorias, chistes, canciones y, sobre todo, de su deseo de compartir con los demás."
+        ],
+        "en": [
+          "Imelda, a lovely 97-year-old lady who fills the house with her smile and affection every day, became the muse of this project. After she suffered a hip fracture, Seniors was created so she could receive the best care with dignity and efficiency.",
+          "Since Seniors opened, more than 30 people have joined this venture, filling us with their joy, their experiences, memories, jokes, songs and, above all, their wish to share with others."
         ]
       }
     },
@@ -289,6 +338,116 @@
           "en": "A family atmosphere where friendships grow and special moments are shared."
         }
       }
-    ]
+    ],
+    "image": "images/seniors/residente-actividad.webp",
+    "imageAlt": {
+      "es": "Residente de Seniors realizando una actividad manual",
+      "en": "A Seniors resident doing a craft activity"
+    },
+    "imageFocus": "45% 30%",
+    "team": {
+      "eyebrow": {
+        "es": "Nuestro equipo",
+        "en": "Our team"
+      },
+      "title": {
+        "es": "Nuestro *personal*",
+        "en": "Our *staff*"
+      },
+      "intro": {
+        "es": "Estamos comprometidos con el bienestar y la comodidad de todos nuestros residentes.",
+        "en": "We are committed to the well-being and comfort of all our residents."
+      },
+      "members": [
+        {
+          "name": "Sara Botero",
+          "role": {
+            "es": "Directora",
+            "en": "Director"
+          },
+          "photo": "images/equipo/sara-botero.webp"
+        },
+        {
+          "name": "Marcela Lemus",
+          "role": {
+            "es": "Directora",
+            "en": "Director"
+          },
+          "photo": "images/equipo/marcela-lemus.webp"
+        },
+        {
+          "name": "Yesmileydi González",
+          "role": {
+            "es": "Tallerista y cuidadora",
+            "en": "Workshop leader and caregiver"
+          },
+          "photo": "images/equipo/yesmileydi-gonzalez.webp"
+        },
+        {
+          "name": "Diana Mina",
+          "role": {
+            "es": "Enfermera",
+            "en": "Nurse"
+          },
+          "photo": "images/equipo/diana-mina.webp"
+        },
+        {
+          "name": "Rebeca Roa",
+          "role": {
+            "es": "Enfermera",
+            "en": "Nurse"
+          },
+          "photo": "images/equipo/rebeca-roa.webp"
+        },
+        {
+          "name": "Emily González",
+          "role": {
+            "es": "Enfermera",
+            "en": "Nurse"
+          },
+          "photo": "images/equipo/emily-gonzalez.webp"
+        },
+        {
+          "name": "Licet Bermúdez",
+          "role": {
+            "es": "Enfermera",
+            "en": "Nurse"
+          },
+          "photo": "images/equipo/licet-bermudez.webp"
+        },
+        {
+          "name": "Alejandra Montoya",
+          "role": {
+            "es": "Enfermera",
+            "en": "Nurse"
+          },
+          "photo": "images/equipo/alejandra-montoya.webp"
+        },
+        {
+          "name": "Francia Caicedo",
+          "role": {
+            "es": "Cocinera",
+            "en": "Cook"
+          },
+          "photo": "images/equipo/francia-caicedo.webp"
+        },
+        {
+          "name": "Leydi Caicedo",
+          "role": {
+            "es": "Equipo de aseo",
+            "en": "Housekeeping"
+          },
+          "photo": "images/equipo/leydi-caicedo.webp"
+        },
+        {
+          "name": "Lorena Arroyo",
+          "role": {
+            "es": "Equipo de aseo",
+            "en": "Housekeeping"
+          },
+          "photo": "images/equipo/lorena-arroyo.webp"
+        }
+      ]
+    }
   }
 }

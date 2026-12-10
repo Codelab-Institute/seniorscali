@@ -360,14 +360,6 @@
       },
       "members": [
         {
-          "name": "Sara Botero",
-          "role": {
-            "es": "Directora",
-            "en": "Director"
-          },
-          "photo": "images/equipo/sara-botero.webp"
-        },
-        {
           "name": "Marcela Lemus",
           "role": {
             "es": "Directora",
